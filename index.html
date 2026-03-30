@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chore Sync</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-one" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-two" aria-hidden="true"></div>
+
+    <main class="app-shell">
+      <header class="hero panel">
+        <p class="eyebrow">Shared Home Planner</p>
+        <h1>Chore Sync</h1>
+        <p class="hero-copy">
+          Stay fair, stay clear, and keep your home running smoothly.
+        </p>
+        <p id="sync-status" class="sync-status" aria-live="polite">Connecting to cloud...</p>
+      </header>
+
+      <section class="settings panel" aria-labelledby="roommate-settings-title">
+        <h2 id="roommate-settings-title">Roommates</h2>
+        <form id="roommates-form" class="inline-form">
+          <label>
+            Person 1
+            <input id="roommate-1" type="text" maxlength="20" required />
+          </label>
+          <label>
+            Person 2
+            <input id="roommate-2" type="text" maxlength="20" required />
+          </label>
+          <button type="submit">Save Names</button>
+        </form>
+      </section>
+
+      <section class="stats-grid" aria-label="Overview">
+        <article class="stat-card panel">
+          <p>Open Chores</p>
+          <strong id="open-count">0</strong>
+        </article>
+        <article class="stat-card panel">
+          <p>Done This Week</p>
+          <strong id="week-done-count">0</strong>
+        </article>
+        <article class="stat-card panel">
+          <p>Completion Rate</p>
+          <strong id="completion-rate">0%</strong>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="new-chore-title">
+        <h2 id="new-chore-title">Add New Chore</h2>
+        <form id="chore-form" class="chore-form">
+          <label>
+            Title
+            <input id="chore-title" type="text" maxlength="60" required />
+          </label>
+          <label class="notes-field">
+            Notes
+            <textarea id="chore-notes" rows="2" maxlength="200"></textarea>
+          </label>
+          <label>
+            Assigned To
+            <select id="chore-assignee"></select>
+          </label>
+          <label>
+            Priority
+            <select id="chore-priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>
+            Due Date
+            <input id="chore-due" type="date" required />
+          </label>
+          <button type="submit" class="primary-btn">Add Chore</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="board-title">
+        <div class="board-header">
+          <h2 id="board-title">Chore Board</h2>
+          <div class="filters">
+            <label>
+              Status
+              <select id="filter-status">
+                <option value="all">All</option>
+                <option value="todo">To Do</option>
+                <option value="doing">Doing</option>
+                <option value="done">Done</option>
+              </select>
+            </label>
+            <label>
+              Assignee
+              <select id="filter-assignee">
+                <option value="all">Everyone</option>
+              </select>
+            </label>
+            <label>
+              Search
+              <input id="filter-search" type="search" placeholder="Find a chore" />
+            </label>
+          </div>
+        </div>
+
+        <ul id="chore-list" class="chore-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="chore-item-template">
+      <li class="chore-item panel">
+        <div class="chore-main">
+          <div class="title-row">
+            <h3 class="chore-title"></h3>
+            <span class="priority-pill"></span>
+          </div>
+          <p class="chore-notes"></p>
+          <p class="meta"></p>
+        </div>
+        <div class="chore-actions">
+          <label>
+            Status
+            <select class="status-select">
+              <option value="todo">To Do</option>
+              <option value="doing">Doing</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <button class="delete-btn" type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
