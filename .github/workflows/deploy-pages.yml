@@ -25,15 +25,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp index.html styles.css app.js dist/
-
-          cat > dist/config.js << 'EOF'
-          window.SUPABASE_CONFIG = {
-            SUPABASE_URL: "${{ secrets.SUPABASE_URL }}",
-            SUPABASE_ANON_KEY: "${{ secrets.SUPABASE_ANON_KEY }}",
-            HOUSEHOLD_ID: "${{ secrets.HOUSEHOLD_ID }}",
-          };
-          EOF
+          cp index.html styles.css app.js config.js dist/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -35,17 +35,12 @@ For production-grade security, use [supabase/schema.secure.sql](supabase/schema.
 
 1. Push this repo to GitHub.
 2. In repository settings, enable Pages with source set to GitHub Actions.
-3. Add repository secrets:
-	- `SUPABASE_URL`
-	- `SUPABASE_ANON_KEY`
-	- `HOUSEHOLD_ID`
+3. Set your Supabase values in [config.js](config.js).
 4. Push to `main` and let [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) deploy.
 
-The workflow generates `config.js` at deploy time so you do not have to commit production values.
-
-Use [config.example.js](config.example.js) as your local template.
+Use [config.example.js](config.example.js) as a quick template.
 
 ## Notes
 
-- Keep [config.js](config.js) local. It is ignored by [.gitignore](.gitignore).
+- [config.js](config.js) is deployed to the browser, so only use the Supabase publishable key.
 - Never use Supabase service-role keys in frontend code.
